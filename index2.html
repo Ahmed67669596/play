@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NO BREAK</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --true-color: #00b894;
+            --false-color: #d63031;
+            --dark-color: #2d3436;
+            --light-color: #f5f6fa;
+            --primary-color: #6c5ce7;
+            --secondary-color: #fd79a8;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            color: var(--dark-color);
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeIn 1s ease-in;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(245,245,245,0.9) 100%);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        
+        header h1 {
+            color: var(--primary-color);
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            background: linear-gradient(to right, #6c5ce7, #fd79a8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        header p {
+            color: var(--dark-color);
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+        
+        .game-container {
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+            padding: 40px;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(248,249,250,0.95) 100%);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        
+        .question-container {
+            margin-bottom: 30px;
+        }
+        
+        .question-number {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 25px;
+            box-shadow: 0 8px 20px rgba(108, 92, 231, 0.3);
+            border: 3px solid white;
+        }
+        
+        .question-text {
+            font-size: 1.5rem;
+            text-align: center;
+            margin-bottom: 30px;
+            line-height: 1.7;
+            font-weight: 600;
+            color: var(--dark-color);
+            padding: 0 10px;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .options-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .option-btn {
+            border: none;
+            border-radius: 12px;
+            padding: 20px 40px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            font-size: 1.3rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .true-btn {
+            background-color: var(--true-color);
+            color: white;
+        }
+        
+        .false-btn {
+            background-color: var(--false-color);
+            color: white;
+        }
+        
+        .option-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+        }
+        
+        .option-btn:active {
+            transform: translateY(-2px);
+        }
+        
+        .option-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+        
+        .option-btn::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 200%;
+            height: 200%;
+            background: rgba(255,255,255,0.2);
+            transform: rotate(30deg);
+            transition: all 0.3s ease;
+        }
+        
+        .option-btn:hover::after {
+            left: 100%;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+        
+        button {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 15px 30px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 8px 20px rgba(108, 92, 231, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(108, 92, 231, 0.4);
+        }
+        
+        button:active {
+            transform: translateY(1px);
+        }
+        
+        button:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .score-container {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            display: inline-block;
+            margin-left: auto;
+            margin-right: auto;
+            display: block;
+            width: fit-content;
+        }
+        
+        #score {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+        }
+        
+        .progress-container {
+            width: 100%;
+            height: 12px;
+            background-color: #e9ecef;
+            border-radius: 10px;
+            margin-bottom: 40px;
+            overflow: hidden;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            width: 0%;
+            transition: width 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+            border-radius: 10px;
+        }
+        
+        .result-container {
+            text-align: center;
+            padding: 50px 30px;
+            display: none;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+            animation: fadeIn 0.5s ease-out;
+            background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(248,249,250,0.95) 100%);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        
+        .result-container h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            background: linear-gradient(to right, #6c5ce7, #fd79a8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .result-score {
+            font-size: 4rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin: 30px 0;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.1);
+        }
+        
+        .result-message {
+            font-size: 1.3rem;
+            line-height: 1.7;
+            margin-bottom: 30px;
+            color: var(--dark-color);
+        }
+        
+        .stars-container {
+            margin: 20px 0;
+            font-size: 2rem;
+            color: #fdcb6e;
+        }
+        
+        .feedback {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 20px 0;
+            min-height: 40px;
+        }
+        
+        .correct-feedback {
+            color: var(--true-color);
+        }
+        
+        .incorrect-feedback {
+            color: var(--false-color);
+        }
+        
+        .celebration {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+            display: none;
+        }
+        
+        .confetti {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background-color: var(--primary-color);
+            animation: confetti 5s ease-in-out infinite;
+            z-index: 1000;
+        }
+        
+        @keyframes confetti {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .pulse {
+            animation: pulse 1.5s infinite;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            header {
+                padding: 20px;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .game-container {
+                padding: 25px;
+            }
+            
+            .question-text {
+                font-size: 1.3rem;
+                min-height: 100px;
+            }
+            
+            .option-btn {
+                padding: 15px 30px;
+                font-size: 1.1rem;
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .result-container h2 {
+                font-size: 2rem;
+            }
+            
+            .result-score {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>
+                NO BREAK 
+            </h1>تطوير احمد
+            
+            التجاني</h1>
+            <p>اختبر معلوماتك بالإجابة على 100 عبارة بالاختيار بين صح أو خطأ</p>
+        </header>
+        
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        
+        <div class="game-container" id="game-container">
+            <div class="question-container">
+                <div class="question-number" id="question-number">1</div>
+                <div class="question-text" id="question-text">جاري تحميل السؤال...</div>
+            </div>
+            
+            <div class="feedback" id="feedback"></div>
+            
+            <div class="options-container">
+                <button class="option-btn true-btn" id="true-btn">
+                    <i class="fas fa-check-circle"></i> صح
+                </button>
+                <button class="option-btn false-btn" id="false-btn">
+                    <i class="fas fa-times-circle"></i> خطأ
+                </button>
+            </div>
+            
+            <div class="controls">
+                <button id="prev-btn" disabled>
+                    <i class="fas fa-arrow-right"></i> السابق
+                </button>
+                <button id="next-btn">
+                    التالي <i class="fas fa-arrow-left"></i>
+                </button>
+            </div>
+            
+            <div class="score-container">
+                النقاط: <span id="score">0</span>/100
+            </div>
+        </div>
+        
+        <div class="result-container" id="result-container">
+            <h2>أحسنت! لقد أكملت الاختبار</h2>
+            <div class="result-score" id="final-score">0</div>
+            <div class="stars-container" id="stars-container"></div>
+            <p class="result-message" id="result-message">جاري حساب نتيجتك...</p>
+            <button id="restart-btn">
+                <i class="fas fa-redo"></i> إعادة المحاولة
+            </button>
+        </div>
+    </div>
+
+    <div class="celebration" id="celebration"></div>
+
+    <script>
+
+        const questions = [
+            {
+                question: "العاصمة السعودية هي الرياض.",
+                answer: true
+            },
+            {
+                question: "الأرض مسطحة وليست كروية.",
+                answer: false
+            },
+            {
+                question: "اللغة العربية تحتوي على 28 حرفاً.",
+                answer: true
+            },
+            {
+                question: "أطول نهر في العالم هو النيل.",
+                answer: false
+            },
+            {
+                question: "أول رئيس للولايات المتحدة كان جورج واشنطن.",
+                answer: true
+            },
+            {
+                question: "الصين هي أكبر دولة في العالم من حيث المساحة.",
+                answer: false
+            },
+            {
+                question: "الذهب عنصر كيميائي رمزه Au.",
+                answer: true
+            },
+            {
+                question: "الباندا حيوان لاحم.",
+                answer: false
+            },
+            {
+                question: "أول من هبط على القمر كان نيل آرمسترونج.",
+                answer: true
+            },
+            {
+                question: "الخليفة عمر بن الخطاب هو أول من دون الدواوين في الإسلام.",
+                answer: true
+            },
+            {
+                question: "أكبر محيط في العالم هو المحيط الأطلسي.",
+                answer: false
+            },
+            {
+                question: "شكسبير هو مؤلف مسرحية هاملت.",
+                answer: true
+            },
+            {
+                question: "أصغر قارة في العالم هي أوروبا.",
+                answer: false
+            },
+            {
+                question: "عدد أيام السنة الكبيسة 366 يوماً.",
+                answer: true
+            },
+            {
+                question: "البرازيل تتحدث اللغة الإسبانية.",
+                answer: false
+            },
+            {
+                question: "أول من أسس دار لسك العملة في الإسلام هو عبد الملك بن مروان.",
+                answer: true
+            },
+            {
+                question: "أعلى جبل في العالم هو كي 2.",
+                answer: false
+            },
+            {
+                question: "الجاحظ هو مؤلف كتاب البخلاء.",
+                answer: true
+            },
+            {
+                question: "أول من اخترع المصباح الكهربائي هو أينشتاين.",
+                answer: false
+            },
+            {
+                question: "أطول حيوان في العالم هو الحوت الأزرق.",
+                answer: true
+            },
+            {
+                question: "أول من وضع قواعد اللغة العربية هو سيبويه.",
+                answer: true
+            },
+            {
+                question: "أكبر هضبة في العالم هي هضبة الأناضول.",
+                answer: false
+            },
+            {
+                question: "العنصر الكيميائي Hg هو الزئبق.",
+                answer: true
+            },
+            {
+                question: "أول من اخترع التلفزيون هو توماس إديسون.",
+                answer: false
+            },
+            {
+                question: "أكبر جزيرة في العالم هي غرينلاند.",
+                answer: true
+            },
+            {
+                question: "أول من أنشأ مستشفى في الإسلام هو هارون الرشيد.",
+                answer: false
+            },
+            {
+                question: "أعلى شلال في العالم هو شلالات أنجل.",
+                answer: true
+            },
+            {
+                question: "أول من اخترع الطائرة هو جاليليو.",
+                answer: false
+            },
+            {
+                question: "أكبر صحراء في العالم هي الصحراء الكبرى.",
+                answer: false
+            },
+            {
+                question: "أول من وضع التاريخ الهجري هو عمر بن الخطاب.",
+                answer: true
+            },
+            {
+                question: "اللغة الرسمية للنمسا هي الألمانية.",
+                answer: true
+            },
+            {
+                question: "أول من اخترع البنسلين هو لويس باستور.",
+                answer: false
+            },
+            {
+                question: "أكبر مدينة في العالم من حيث عدد السكان هي طوكيو.",
+                answer: true
+            },
+            {
+                question: "أول من اخترع الآلة الحاسبة هو تشارلز باباج.",
+                answer: false
+            },
+            {
+                question: "أعمق محيط في العالم هو المحيط الهندي.",
+                answer: false
+            },
+            {
+                question: "أول من بنى السجون في الإسلام هو عمر بن الخطاب.",
+                answer: false
+            },
+            {
+                question: "أسرع حيوان بري هو الفهد.",
+                answer: true
+            },
+            {
+                question: "أول من أنشأ أسطولاً بحرياً في الإسلام هو عثمان بن عفان.",
+                answer: true
+            },
+            {
+                question: "أطول جسر في العالم هو جسر هونغ كونغ-تشوهاي-ماكاو.",
+                answer: true
+            },
+            {
+                question: "أول من اخترع التلسكوب هو جاليليو جاليلي.",
+                answer: false
+            },
+            {
+                question: "أكبر دولة عربية من حيث المساحة هي السعودية.",
+                answer: false
+            },
+            {
+                question: "أول من استخدم البوصلة هم العرب.",
+                answer: false
+            },
+            {
+                question: "أسرع طائر في العالم هو الصقر.",
+                answer: false
+            },
+            {
+                question: "أول من أنشأ دار لترجمة الكتب في الإسلام هو المأمون.",
+                answer: false
+            },
+            {
+                question: "أكبر شبه جزيرة في العالم هي شبه الجزيرة العربية.",
+                answer: true
+            },
+            {
+                question: "أول من اخترع الديناميت هو ألكسندر فلمنج.",
+                answer: false
+            },
+            {
+                question: "أسرع حيوان بحري هو سمكة التونة.",
+                answer: false
+            },
+            {
+                question: "أول من استخدم الساعة الشمسية هم اليونانيون.",
+                answer: false
+            },
+            {
+                question: "أكبر بحيرة في العالم هي بحيرة فكتوريا.",
+                answer: false
+            },
+            {
+                question: "أول من كتب 'بسم الله الرحمن الرحيم' هو سليمان عليه السلام.",
+                answer: true
+            },
+            {
+                question: "أسرع حيوان زاحف هو السحلية.",
+                answer: true
+            },
+            {
+                question: "أول من صنع الدروع في الإسلام هو خالد بن الوليد.",
+                answer: false
+            },
+            {
+                question: "أطول نفق في العالم هو نفق غوتهارد في سويسرا.",
+                answer: true
+            },
+            {
+                question: "أول من اخترع القلم الجاف هو توماس إديسون.",
+                answer: false
+            },
+            {
+                question: "أكبر غابة في العالم هي غابة الأمازون.",
+                answer: false
+            },
+            {
+                question: "أول من وضع نظام البريد في الإسلام هو معاوية بن أبي سفيان.",
+                answer: true
+            },
+            {
+                question: "أعمق بحيرة في العالم هي بحيرة بايكال.",
+                answer: true
+            },
+            {
+                question: "أول من اخترع الميكروسكوب هو روبرت هوك.",
+                answer: false
+            },
+            {
+                question: "أكبر دولة في أمريكا الجنوبية هي الأرجنتين.",
+                answer: false
+            },
+            {
+                question: "أول من أسس الدولة الأموية هو عبد الملك بن مروان.",
+                answer: false
+            },
+            {
+                question: "أطول نفق بحري في العالم هو نفق المانش.",
+                answer: true
+            },
+            {
+                question: "أول من صام هو نوح عليه السلام.",
+                answer: false
+            },
+            {
+                question: "أكبر دولة إسلامية من حيث عدد السكان هي باكستان.",
+                answer: false
+            },
+            {
+                question: "أول من استخدم السيف في الإسلام هو حمزة بن عبد المطلب.",
+                answer: true
+            },
+            {
+                question: "أسرع حيوان برمائي هو الضفدع.",
+                answer: true
+            },
+            {
+                question: "أول من أنشأ دار للطباعة في العالم الإسلامي هو محمد علي باشا.",
+                answer: true
+            },
+            {
+                question: "أكبر صحراء في آسيا هي صحراء غوبي.",
+                answer: true
+            },
+            {
+                question: "أول من اخترع البطارية الكهربائية هو أليساندرو فولتا.",
+                answer: true
+            },
+            {
+                question: "أكبر جزيرة في البحر المتوسط هي صقلية.",
+                answer: true
+            },
+            {
+                question: "أول من استخدم المدفعية في الحروب هم العثمانيون.",
+                answer: true
+            },
+            {
+                question: "أسرع سمكة في العالم هي سمكة السيف.",
+                answer: true
+            },
+            {
+                question: "أول من أنشأ الجامع الأزهر هو جوهر الصقلي.",
+                answer: true
+            },
+            {
+                question: "أكبر خليج في العالم هو خليج المكسيك.",
+                answer: true
+            },
+            {
+                question: "أول من اخترع المكيف الهوائي هو ويليس كارير.",
+                answer: true
+            },
+            {
+                question: "أكبر شلالات في العالم هي شلالات نياجرا.",
+                answer: false
+            },
+            {
+                question: "أول من استخدم الطوابع البريدية هم الرومان.",
+                answer: false
+            },
+            {
+                question: "أسرع قط في العالم هو الفهد الصياد.",
+                answer: true
+            },
+            {
+                question: "أول من أنشأ المدارس النظامية في الإسلام هو الوزير نظام الملك.",
+                answer: true
+            },
+            {
+                question: "أكبر بحر في العالم هو البحر الأبيض المتوسط.",
+                answer: false
+            },
+            {
+                question: "أول من اخترع الرادار هو روبرت واتسون.",
+                answer: true
+            },
+            {
+                question: "أكبر بركان في العالم هو كليمنجارو.",
+                answer: false
+            },
+            {
+                question: "أول من استخدم الأقمار الصناعية للاتصالات هم الأمريكيون.",
+                answer: true
+            },
+            {
+                question: "أسرع ثعبان في العالم هو المامبا السوداء.",
+                answer: true
+            },
+            {
+                question: "أول من أنشأ دار للكتب في الإسلام هو الحجاج بن يوسف الثقفي.",
+                answer: false
+            },
+            {
+                question: "أكبر دلتا في العالم هي دلتا نهر المسيسيبي.",
+                answer: false
+            },
+            {
+                question: "أول من اخترع الغواصة هو كورنيليس دريبل.",
+                answer: true
+            },
+            {
+                question: "أكبر سد في العالم هو سد النهضة.",
+                answer: false
+            },
+            {
+                question: "أول من استخدم الطائرات بدون طيار هم الألمان.",
+                answer: true
+            },
+            {
+                question: "أسرع كلب في العالم هو السلوقي.",
+                answer: true
+            },
+            {
+                question: "أول من أنشأ دار لصناعة السفن في الإسلام هو معاوية بن أبي سفيان.",
+                answer: true
+            },
+            {
+                question: "أكبر شجرة في العالم هي سيكويا العملاقة.",
+                answer: true
+            },
+            {
+                question: "أول من اخترع الميكروويف هو بيرسي سبنسر.",
+                answer: true
+            },
+            {
+                question: "أكبر حديقة وطنية في العالم هي يلوستون.",
+                answer: false
+            },
+            {
+                question: "أول من استخدم الغازات السامة في الحروب هم الفرنسيون.",
+                answer: false
+            },
+            {
+                question: "أسرع حصان في العالم هو الفريزيان.",
+                answer: false
+            },
+            {
+                question: "أول من أنشأ دار لصناعة الزجاج في الإسلام هو عبد الرحمن الداخل.",
+                answer: true
+            },
+            {
+                question: "أكبر كهف في العالم هو سون دونج في فيتنام.",
+                answer: true
+            },
+            {
+                question: "أول من اخترع الكمبيوتر هو تشارلز باباج.",
+                answer: true
+            },
+            {
+                question: "أكبر ميناء في العالم هو ميناء شنغهاي.",
+                answer: true
+            },
+            {
+                question: "أول من استخدم الدبابات في الحروب هم البريطانيون.",
+                answer: true
+            },
+            {
+                question: "أسرع طائرة في العالم هي SR-71 Blackbird.",
+                answer: true
+            },
+            {
+                question: "أول من أنشأ دار لصناعة الورق في الإسلام هو الفضل بن يحيى البرمكي.",
+                answer: true
+            },
+            {
+                question: "أكبر مبنى في العالم هو برج خليفة.",
+                answer: false
+            },
+            {
+                question: "أول من اخترع الإنترنت هو تيم بيرنرز لي.",
+                answer: false
+            }
+        ];
+
+
+        const questionText = document.getElementById('question-text');
+        const questionNumber = document.getElementById('question-number');
+        const trueBtn = document.getElementById('true-btn');
+        const falseBtn = document.getElementById('false-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const prevBtn = document.getElementById('prev-btn');
+        const scoreElement = document.getElementById('score');
+        const progressBar = document.getElementById('progress-bar');
+        const gameContainer = document.getElementById('game-container');
+        const resultContainer = document.getElementById('result-container');
+        const finalScoreElement = document.getElementById('final-score');
+        const resultMessage = document.getElementById('result-message');
+        const restartBtn = document.getElementById('restart-btn');
+        const starsContainer = document.getElementById('stars-container');
+        const feedback = document.getElementById('feedback');
+        const celebration = document.getElementById('celebration');
+
+
+        let currentQuestion = 0;
+        let score = 0;
+        let answered = false;
+        let userAnswer = null;
+
+
+        function initGame() {
+            currentQuestion = 0;
+            score = 0;
+            answered = false;
+            userAnswer = null;
+            scoreElement.textContent = score;
+            gameContainer.style.display = 'block';
+            resultContainer.style.display = 'none';
+            feedback.textContent = '';
+            loadQuestion();
+        }
+
+
+        function loadQuestion() {
+            if (currentQuestion >= questions.length) {
+                endGame();
+                return;
+            }
+
+            const question = questions[currentQuestion];
+            questionText.textContent = question.question;
+            questionNumber.textContent = currentQuestion + 1;
+            
+
+            progressBar.style.width = `${(currentQuestion / questions.length) * 100}%`;
+            
+
+            answered = false;
+            userAnswer = null;
+            trueBtn.disabled = false;
+            falseBtn.disabled = false;
+            feedback.textContent = '';
+            
+
+            prevBtn.disabled = currentQuestion === 0;
+            nextBtn.disabled = true;
+        }
+
+        function selectAnswer(answer) {
+            if (answered) return;
+            
+            answered = true;
+            userAnswer = answer;
+            const question = questions[currentQuestion];
+            
+
+            trueBtn.disabled = true;
+            falseBtn.disabled = true;
+            
+
+            if (answer === question.answer) {
+                score++;
+                scoreElement.textContent = score;
+                feedback.textContent = "إجابة صحيحة! أحسنت!";
+                feedback.className = "feedback correct-feedback";
+            } else {
+                feedback.textContent = "إجابة خاطئة! الإجابة الصحيحة كانت: " + (question.answer ? "صح" : "خطأ");
+                feedback.className = "feedback incorrect-feedback";
+            }
+            
+
+            nextBtn.disabled = false;
+            
+
+            if (answer) {
+                trueBtn.classList.add('pulse');
+            } else {
+                falseBtn.classList.add('pulse');
+            }
+        }
+
+
+        function nextQuestion() {
+            if (!answered) {
+                alert("الرجاء اختيار إجابة قبل الانتقال للسؤال التالي");
+                return;
+            }
+            
+
+            trueBtn.classList.remove('pulse');
+            falseBtn.classList.remove('pulse');
+            
+            currentQuestion++;
+            loadQuestion();
+        }
+
+
+        function prevQuestion() {
+            currentQuestion--;
+            loadQuestion();
+        }
+
+
+        function endGame() {
+            gameContainer.style.display = 'none';
+            resultContainer.style.display = 'block';
+            finalScoreElement.textContent = score;
+            
+
+            const percentage = (score / questions.length) * 100;
+            
+
+            starsContainer.innerHTML = '';
+            const starCount = Math.ceil(percentage / 20);
+            for (let i = 0; i < 5; i++) {
+                const star = document.createElement('i');
+                star.classList.add('fas');
+                star.classList.add(i < starCount ? 'fa-star' : 'fa-star-half-alt');
+                starsContainer.appendChild(star);
+            }
+            
+
+            if (percentage >= 90) {
+                resultMessage.textContent = 'نتيجة رائعة! أنت خبير في المعلومات العامة.';
+                createConfetti();
+            } else if (percentage >= 70) {
+                resultMessage.textContent = 'نتيجة ممتازة! لديك معرفة جيدة في مختلف المجالات.';
+            } else if (percentage >= 50) {
+                resultMessage.textContent = 'نتيجة جيدة! يمكنك تحسين معرفتك بالمزيد من الدراسة.';
+            } else if (percentage >= 30) {
+                resultMessage.textContent = 'حاول مرة أخرى! ركز أكثر في دراستك.';
+            } else {
+                resultMessage.textContent = 'لا تيأس! استمر في التعلم وحاول مرة أخرى.';
+            }
+            
+
+            progressBar.style.width = '100%';
+        }
+
+
+        function createConfetti() {
+            celebration.style.display = 'block';
+            celebration.innerHTML = '';
+            
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.left = `${Math.random() * 100}%`;
+                confetti.style.backgroundColor = getRandomColor();
+                confetti.style.animationDuration = `${Math.random() * 3 + 2}s`;
+                celebration.appendChild(confetti);
+            }
+            
+            setTimeout(() => {
+                celebration.style.display = 'none';
+            }, 5000);
+        }
+
+        function getRandomColor() {
+            const colors = ['#6c5ce7', '#fd79a8', '#00b894', '#fdcb6e', '#0984e3', '#e17055'];
+            return colors[Math.floor(Math.random() * colors.length)];
+        }
+
+
+        trueBtn.addEventListener('click', () => selectAnswer(true));
+        falseBtn.addEventListener('click', () => selectAnswer(false));
+        nextBtn.addEventListener('click', nextQuestion);
+        prevBtn.addEventListener('click', prevQuestion);
+        restartBtn.addEventListener('click', initGame);
+
+
+        window.addEventListener('load', initGame);
+    </script>
+</body>
+</html>
